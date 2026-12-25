@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Padlet Arcade 遊戲百寶箱：依課堂情境搜尋、篩選與抽選遊戲範本。">
+  <title>Padlet Arcade 遊戲百寶箱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="inkCanvas" aria-hidden="true"></canvas>
+  <header class="hero" id="top">
+    <div class="hero-park" aria-hidden="true">
+      <span class="park-star">✦</span>
+      <span class="park-wheel"><i></i></span>
+      <span class="park-tent"></span>
+      <span class="park-ticket">★</span>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">PADLET ARCADE · TEACHING TOOLBOX</p>
+      <p class="teacher-credit">佳釧老師</p>
+      <h1>Padlet Arcade 遊戲百寶箱<br><span>讓學生停不下來的驚喜玩法</span></h1>
+      <p class="hero-copy">從複習、暖身到分組競賽，先選課堂情境，再找到最適合的遊戲玩法。</p>
+      <a class="primary-link" href="https://arcade.padlet.com/create" target="_blank" rel="noopener noreferrer">前往 Padlet Arcade 建立遊戲 ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-labelledby="filterTitle">
+      <div class="search-wrap">
+        <label id="filterTitle" for="searchInput">搜尋遊戲百寶箱</label>
+        <div class="search-row"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋英文名稱、中文翻譯或玩法關鍵字……"><button id="clearSearch" type="button">清除</button></div>
+      </div>
+      <div class="filter-block"><p>依玩法分類</p><div id="categoryFilters" class="filter-list" role="group" aria-label="依玩法分類"></div></div>
+      <div class="filter-block"><p>依課堂情境</p><div id="scenarioFilters" class="filter-list compact" role="group" aria-label="依課堂情境"></div></div>
+      <div class="status-row"><p id="resultStatus" aria-live="polite">正在整理遊戲……</p><p id="sheetStatus">正在連線 Google Sheet……</p></div>
+    </section>
+
+    <section class="games-section" aria-labelledby="gamesTitle">
+      <div class="section-heading"><div><p class="mini-title">GAME COLLECTION</p><h2 id="gamesTitle">遊戲範本一覽</h2></div><p>同領域資料會連續排列並使用相同色帶；把滑鼠移到提示詞按鈕，才會顯示提示詞內容框。</p></div>
+      <div id="gameGrid" class="game-grid"></div>
+      <div id="emptyState" class="empty-state" hidden><h3>找不到符合條件的遊戲</h3><p>請試著清除搜尋文字，或切換到「全部」。</p></div>
+    </section>
+
+    <section class="lucky-box" aria-labelledby="luckyTitle">
+      <div><p class="mini-title">SURPRISE PICK</p><h2 id="luckyTitle">今天玩哪一款？盲盒抽籤器</h2><p>會依目前的分類、情境與搜尋結果抽選，讓臨時暖身或期末複習不再卡關。</p></div>
+      <button id="randomPick" class="random-button" type="button">隨機抽一款遊戲</button>
+      <div id="randomResult" class="random-result" aria-live="polite"><p>準備好就抽一款驚喜玩法。</p></div>
+    </section>
+  </main>
+
+  <footer><p>資料可由指定 Google Sheet 持續增補；內建清單會在連線失敗時自動接手。</p><a href="#top">回到頁首 ↑</a></footer>
+
+  <button id="annotateToggle" class="edge-toggle left" type="button" aria-expanded="false" aria-controls="annotatePanel">劃記</button>
+  <section id="annotatePanel" class="tool-panel annotate-panel" hidden aria-label="閱讀劃記工具">
+    <div class="tool-handle"><strong>閱讀劃記</strong><button class="tool-close" data-close="annotatePanel" type="button" aria-label="收合閱讀劃記">×</button></div>
+    <div class="tool-body"><div class="tool-row"><button class="mode active" data-mode="browse" type="button">瀏覽</button><button class="mode" data-mode="draw" type="button">螢光筆</button><button class="mode" data-mode="erase" type="button">橡皮擦</button></div><div class="colors" aria-label="螢光筆顏色"><button data-color="#f5cf57" class="active" aria-label="黃色"></button><button data-color="#f59db5" aria-label="粉色"></button><button data-color="#83c8ee" aria-label="藍色"></button><button data-color="#85d5b1" aria-label="綠色"></button><button data-color="#b7a2df" aria-label="紫色"></button></div><label>筆寬 <input id="penWidth" type="range" min="8" max="36" value="18"></label><button id="clearInk" class="wide-button" type="button">清除全部劃記</button></div>
+  </section>
+
+  <button id="timerToggle" class="edge-toggle right" type="button" aria-expanded="false" aria-controls="timerPanel">計時</button>
+  <section id="timerPanel" class="tool-panel timer-panel" hidden aria-label="課堂計時器">
+    <div class="tool-handle"><strong>課堂小時光</strong><button class="tool-close" data-close="timerPanel" type="button" aria-label="收合計時器">×</button></div>
+    <div class="timer-face"><output id="timerDisplay">05:00</output><div class="time-inputs"><label>分 <input id="minutes" type="number" min="0" max="99" value="5"></label><label>秒 <input id="seconds" type="number" min="0" max="59" value="0"></label></div><div class="tool-row"><button id="timerStart" type="button">開始</button><button id="timerReset" type="button">重設</button></div><div class="tool-row mini"><button id="timerSound" type="button" aria-pressed="true">提示音：開</button><button id="timerColor" type="button">換色</button><button id="timerSmaller" type="button" aria-label="縮小計時器">－</button><button id="timerLarger" type="button" aria-label="放大計時器">＋</button></div></div>
+  </section>
+
+  <dialog id="gameModal"><div class="modal-shell"><button id="modalClose" class="modal-close" type="button" aria-label="關閉遊戲說明">×</button><div id="modalContent"></div></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script><script src="script.js"></script>
+</body>
+</html>
