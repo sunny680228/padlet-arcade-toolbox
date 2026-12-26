@@ -46,7 +46,7 @@ async function loadSheet() {
       const isCustom = label.includes("自訂遊戲");
       const base = !isCustom && BUILTIN_GAMES.find(game => {
         const english = normalize(game.english), chinese = normalize(game.chinese);
-        return [english,chinese,`${english}(${chinese})`,`${english} (${chinese})`].includes(label);
+        return [english, chinese, `${english} ${chinese}`, `${english}(${chinese})`, `${english} (${chinese})`].includes(label);
       });
       if (base) {
         const examples = byTemplate.get(base.id) || [];
